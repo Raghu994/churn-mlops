@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1150" viewBox="0 0 1600 1150" role="img" aria-labelledby="title desc">
+<title id="title">Customer churn prediction — local MLOps architecture</title>
+<desc id="desc">Training and batch retraining feed a local registry and deployment pipeline. FastAPI serves predictions. Prometheus monitors request metrics and batch drift, with Grafana and Alertmanager.</desc>
+<style>text{font-family:Arial,sans-serif}.mono{font-family:Consolas,monospace}</style>
+<rect width="1600" height="1150" fill="#f6f8fc"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6Z" fill="#506983"/></marker></defs>
+<rect x="0" y="0" width="1600" height="134" rx="0" fill="#142841" stroke="none" stroke-width="1.5"/>
+<text x="54" y="44" font-size="20" font-weight="700" text-anchor="start" fill="#94e0d4" class="mono">LOCAL MLOPS    /    SYSTEM ARCHITECTURE</text>
+<text x="52" y="101" font-size="48" font-weight="700" text-anchor="start" fill="white" class="plain">Customer churn prediction</text>
+<path d="M1080 50h64" stroke="#c0ccdd" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1161" y="57" font-size="20" font-weight="400" text-anchor="start" fill="white" class="plain">Data or model</text>
+<path d="M1080 89h64" stroke="#c0ccdd" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="1161" y="96" font-size="20" font-weight="400" text-anchor="start" fill="white" class="plain">Trigger or monitoring signal</text>
+<rect x="54" y="158" width="38" height="30" rx="7" fill="#e5eeff" stroke="none" stroke-width="1.5"/>
+<text x="73" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#2154ac" class="mono">01</text>
+<text x="104" y="180" font-size="21" font-weight="700" text-anchor="start" fill="#2154ac" class="plain">Initial training</text>
+<rect x="54" y="399" width="38" height="30" rx="7" fill="#d7f4eb" stroke="none" stroke-width="1.5"/>
+<text x="73" y="421" font-size="18" font-weight="700" text-anchor="middle" fill="#006f68" class="mono">02</text>
+<text x="104" y="421" font-size="21" font-weight="700" text-anchor="start" fill="#006f68" class="plain">Batch retraining</text>
+<rect x="54" y="652" width="38" height="30" rx="7" fill="#eee7fc" stroke="none" stroke-width="1.5"/>
+<text x="73" y="674" font-size="18" font-weight="700" text-anchor="middle" fill="#6941a4" class="mono">03</text>
+<text x="104" y="674" font-size="21" font-weight="700" text-anchor="start" fill="#6941a4" class="plain">Local CI/CD</text>
+<rect x="54" y="905" width="38" height="30" rx="7" fill="#ffeed3" stroke="none" stroke-width="1.5"/>
+<text x="73" y="927" font-size="18" font-weight="700" text-anchor="middle" fill="#93510c" class="mono">04</text>
+<text x="104" y="927" font-size="21" font-weight="700" text-anchor="start" fill="#93510c" class="plain">Monitoring and alerts</text>
+<g id="stage-1-1">
+<rect x="54" y="201" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="72" y="215" width="8" height="16" rx="3" fill="#2154ac" stroke="none" stroke-width="1.5"/>
+<text x="90" y="229" font-size="17" font-weight="700" text-anchor="start" fill="#2154ac" class="mono">DATA  /  DVC</text>
+<text x="72" y="263" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">IBM Telco dataset</text>
+<text x="72" y="296" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">DVC versions the CSV.</text>
+<text x="72" y="321" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Git tracks code and metadata.</text>
+</g>
+<g id="stage-1-2">
+<rect x="444" y="201" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="462" y="215" width="8" height="16" rx="3" fill="#2154ac" stroke="none" stroke-width="1.5"/>
+<text x="480" y="229" font-size="17" font-weight="700" text-anchor="start" fill="#2154ac" class="mono">PANDERA</text>
+<text x="462" y="263" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Validate and split</text>
+<text x="462" y="296" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Pandera checks 21 fields.</text>
+<text x="462" y="321" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Train 70% · Val 15% · Test 15%</text>
+</g>
+<g id="stage-1-3">
+<rect x="834" y="201" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="852" y="215" width="8" height="16" rx="3" fill="#2154ac" stroke="none" stroke-width="1.5"/>
+<text x="870" y="229" font-size="17" font-weight="700" text-anchor="start" fill="#2154ac" class="mono">SCIKIT-LEARN + XGBOOST</text>
+<text x="852" y="263" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Train and tune</text>
+<text x="852" y="296" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Compare three classifiers.</text>
+<text x="852" y="321" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Tune with Optuna.</text>
+</g>
+<g id="stage-1-4">
+<rect x="1224" y="201" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="1242" y="215" width="8" height="16" rx="3" fill="#2154ac" stroke="none" stroke-width="1.5"/>
+<text x="1260" y="229" font-size="17" font-weight="700" text-anchor="start" fill="#2154ac" class="mono">MLFLOW  /  5001</text>
+<text x="1242" y="263" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Model registry</text>
+<text x="1242" y="296" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Track runs and metrics.</text>
+<text x="1242" y="321" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Version candidate pipelines.</text>
+</g>
+<g id="stage-2-1">
+<rect x="54" y="442" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="72" y="456" width="8" height="16" rx="3" fill="#006f68" stroke="none" stroke-width="1.5"/>
+<text x="90" y="470" font-size="17" font-weight="700" text-anchor="start" fill="#006f68" class="mono">DATA/INCOMING.CSV</text>
+<text x="72" y="504" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Labeled batch</text>
+<text x="72" y="537" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Watcher checks every 60 s.</text>
+<text x="72" y="562" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">500+ rows · 100+ per class</text>
+</g>
+<g id="stage-2-2">
+<rect x="444" y="442" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="462" y="456" width="8" height="16" rx="3" fill="#006f68" stroke="none" stroke-width="1.5"/>
+<text x="480" y="470" font-size="17" font-weight="700" text-anchor="start" fill="#006f68" class="mono">EVIDENTLY</text>
+<text x="462" y="504" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Detect drift</text>
+<text x="462" y="537" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Compare with training data.</text>
+<text x="462" y="562" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Refit if ≥ 4 of 19 inputs drift.</text>
+</g>
+<g id="stage-2-3">
+<rect x="834" y="442" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="852" y="456" width="8" height="16" rx="3" fill="#006f68" stroke="none" stroke-width="1.5"/>
+<text x="870" y="470" font-size="17" font-weight="700" text-anchor="start" fill="#006f68" class="mono">PREFECT  /  4200</text>
+<text x="852" y="504" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Refit and evaluate</text>
+<text x="852" y="537" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Hold out 30% of new rows.</text>
+<text x="852" y="562" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Compare F1 and recall.</text>
+</g>
+<g id="stage-2-4">
+<rect x="1224" y="442" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="1242" y="456" width="8" height="16" rx="3" fill="#006f68" stroke="none" stroke-width="1.5"/>
+<text x="1260" y="470" font-size="17" font-weight="700" text-anchor="start" fill="#006f68" class="mono">SERVING.JOBLIB</text>
+<text x="1242" y="504" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Stage model</text>
+<text x="1242" y="537" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Export the selected pipeline</text>
+<text x="1242" y="562" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">with its preprocessing steps.</text>
+</g>
+<g id="stage-3-1">
+<rect x="54" y="695" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="72" y="709" width="8" height="16" rx="3" fill="#6941a4" stroke="none" stroke-width="1.5"/>
+<text x="90" y="723" font-size="17" font-weight="700" text-anchor="start" fill="#6941a4" class="mono">POST-COMMIT HOOK</text>
+<text x="72" y="757" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Git commit</text>
+<text x="72" y="790" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Clean tree triggers checks.</text>
+<text x="72" y="815" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Only main can deploy.</text>
+</g>
+<g id="stage-3-2">
+<rect x="444" y="695" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="462" y="709" width="8" height="16" rx="3" fill="#6941a4" stroke="none" stroke-width="1.5"/>
+<text x="480" y="723" font-size="17" font-weight="700" text-anchor="start" fill="#6941a4" class="mono">LOCAL_CI.PY</text>
+<text x="462" y="757" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Validate and test</text>
+<text x="462" y="790" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Run Pandera and pytest.</text>
+<text x="462" y="815" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Check input constraints.</text>
+</g>
+<g id="stage-3-3">
+<rect x="834" y="695" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="852" y="709" width="8" height="16" rx="3" fill="#6941a4" stroke="none" stroke-width="1.5"/>
+<text x="870" y="723" font-size="17" font-weight="700" text-anchor="start" fill="#6941a4" class="mono">DOCKER COMPOSE</text>
+<text x="852" y="757" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Build and verify</text>
+<text x="852" y="790" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Test a temporary container</text>
+<text x="852" y="815" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">before replacing the API.</text>
+</g>
+<g id="stage-3-4">
+<rect x="1224" y="695" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="1242" y="709" width="8" height="16" rx="3" fill="#6941a4" stroke="none" stroke-width="1.5"/>
+<text x="1260" y="723" font-size="17" font-weight="700" text-anchor="start" fill="#6941a4" class="mono">FASTAPI  /  8001</text>
+<text x="1242" y="757" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Serve predictions</text>
+<text x="1242" y="790" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">POST /predict · GET /health</text>
+<text x="1242" y="815" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Expose counters at /metrics.</text>
+</g>
+<g id="stage-4-1">
+<rect x="54" y="948" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="72" y="962" width="8" height="16" rx="3" fill="#93510c" stroke="none" stroke-width="1.5"/>
+<text x="90" y="976" font-size="17" font-weight="700" text-anchor="start" fill="#93510c" class="mono">DASHBOARD  /  3000</text>
+<text x="72" y="1010" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Grafana</text>
+<text x="72" y="1043" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">View traffic, latency, errors,</text>
+<text x="72" y="1068" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">churn decisions and alerts.</text>
+</g>
+<g id="stage-4-2">
+<rect x="444" y="948" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="462" y="962" width="8" height="16" rx="3" fill="#93510c" stroke="none" stroke-width="1.5"/>
+<text x="480" y="976" font-size="17" font-weight="700" text-anchor="start" fill="#93510c" class="mono">METRICS  /  9090</text>
+<text x="462" y="1010" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Prometheus</text>
+<text x="462" y="1043" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Scrape every 5 seconds.</text>
+<text x="462" y="1068" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Evaluate five alert rules.</text>
+</g>
+<g id="stage-4-3">
+<rect x="834" y="948" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="852" y="962" width="8" height="16" rx="3" fill="#93510c" stroke="none" stroke-width="1.5"/>
+<text x="870" y="976" font-size="17" font-weight="700" text-anchor="start" fill="#93510c" class="mono">ALERTS  /  9093</text>
+<text x="852" y="1010" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Alertmanager</text>
+<text x="852" y="1043" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Group and route alerts.</text>
+<text x="852" y="1068" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Send recovery notifications.</text>
+</g>
+<g id="stage-4-4">
+<rect x="1224" y="948" width="322" height="140" rx="13" fill="white" stroke="#cbd6e4" stroke-width="1.5"/>
+<rect x="1242" y="962" width="8" height="16" rx="3" fill="#93510c" stroke="none" stroke-width="1.5"/>
+<text x="1260" y="976" font-size="17" font-weight="700" text-anchor="start" fill="#93510c" class="mono">ALERT-LOG</text>
+<text x="1242" y="1010" font-size="25" font-weight="700" text-anchor="start" fill="#142841" class="plain">Local event log</text>
+<text x="1242" y="1043" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">Record firing and resolved</text>
+<text x="1242" y="1068" font-size="19" font-weight="400" text-anchor="start" fill="#435970" class="plain">events in Docker logs.</text>
+</g>
+<path d="M378 271h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M768 271h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1158 271h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M378 512h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M768 512h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<path d="M995 440V392H1385V344" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1190" y="381" font-size="18" font-weight="700" text-anchor="middle" fill="#435970" class="plain">Pass gates → register</text>
+<path d="M1440 343V440" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1385 584V659H605V693" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="995" y="649" font-size="18" font-weight="700" text-anchor="middle" fill="#435970" class="plain">Staged pipeline enters CI</text>
+<path d="M378 765h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<path d="M768 765h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1158 765h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M1385 837V858H995V837" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="1190" y="883" font-size="18" font-weight="700" text-anchor="middle" fill="#435970" class="plain">Failed check → restore prior image and bundle</text>
+<path d="M1500 837V910H660V946" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="821" y="901" font-size="18" font-weight="700" text-anchor="middle" fill="#435970" class="plain">API metrics</text>
+<path d="M480 584V612H410V754 M410 776V917H536V946" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="463" y="906" font-size="17" font-weight="700" text-anchor="start" fill="#435970" class="plain">Batch drift</text>
+<path d="M442 1018H378" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<path d="M768 1018h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<path d="M1158 1018h62" stroke="#506983" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<rect x="0" y="1107" width="1600" height="43" rx="0" fill="#142841" stroke="none" stroke-width="1.5"/>
+<text x="54" y="1135" font-size="19" font-weight="700" text-anchor="start" fill="#94e0d4" class="mono">PROMOTION GATES</text>
+<text x="265" y="1135" font-size="20" font-weight="400" text-anchor="start" fill="white" class="plain">Holdout F1 gains ≥ 1 percentage point     •     Recall holds or improves     •     Original validation F1 drops ≤ 0.5 points</text>
+</svg>

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+if test -n "$(git status --porcelain)"; then
+    echo "Local CI skipped: working tree has additional changes."
+    exit 0
+fi
+if test "$(git branch --show-current)" = main; then
+    set -- --deploy
+else
+    set --
+fi
+exec .venv/Scripts/python.exe local_ci.py "$@"

@@ -1,0 +1,24 @@
+{
+  "baseline_validation_f1": 0.6182495344506518,
+  "best_validation_f1": 0.6320224719101124,
+  "test_f1": 0.6268656716417911,
+  "test_precision": 0.5398457583547558,
+  "test_recall": 0.7473309608540926,
+  "test_roc_auc": 0.844833437282166,
+  "test_confusion_matrix": [
+    [
+      597,
+      179
+    ],
+    [
+      71,
+      210
+    ]
+  ],
+  "test_rows": 1057,
+  "parameters": {
+    "C": 0.9578274551400046,
+    "churn_weight": 2.3749270152841775
+  },
+  "version": 3
+}

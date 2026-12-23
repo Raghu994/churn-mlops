@@ -1,0 +1,37 @@
+groups:
+  - name: churn
+    rules:
+      - alert: ChurnApiDown
+        expr: up{job="churn"} == 0 or absent(up{job="churn"})
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: API metrics unreachable. Check docker compose ps and API logs.
+      - alert: ChurnHighLatency
+        expr: |
+          (sum(rate(churn_latency_seconds_sum[2m])) / sum(rate(churn_latency_seconds_count[2m])) > 0.5)
+          and (sum(increase(churn_latency_seconds_count[2m])) >= 10)
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: Mean prediction latency above 500 ms. Check CPU and model load.
+      - alert: ChurnServerErrors
+        expr: |
+          (sum(rate(churn_requests_total{status="5xx"}[2m])) / sum(rate(churn_requests_total[2m])) > 0.05)
+          and (sum(increase(churn_requests_total[2m])) >= 10)
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: More than 5% of prediction requests return server errors. Inspect API logs.
+      - alert: ChurnDataDrift
+        expr: churn_batch_drift == 1
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: Latest real batch has input drift. Review Evidently and Prefect before acting.
+      - alert: ChurnMonitoringDown
+        expr: up{job=~"churn_monitor|alertmanager"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: Local alert delivery or drift monitoring is offline. Check Compose.

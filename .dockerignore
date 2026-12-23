@@ -1,0 +1,7 @@
+*
+!api.py
+!preprocessing.py
+!requirements-api.txt
+!models/
+models/*
+!models/serving.joblib

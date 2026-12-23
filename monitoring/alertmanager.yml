@@ -1,0 +1,11 @@
+route:
+  receiver: local-log
+  group_by: [alertname, job]
+  group_wait: 5s
+  group_interval: 10s
+  repeat_interval: 4h
+receivers:
+  - name: local-log
+    webhook_configs:
+      - url: http://alert-log:8080/events
+        send_resolved: true

@@ -1,0 +1,11 @@
+pandas
+scikit-learn==1.10.0
+xgboost
+joblib
+mlflow==3.19.0
+pandera[pandas]==0.37.1
+optuna==5.1.0
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+prometheus-client==0.23.1
